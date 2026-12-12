@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F2F3F3; --panel: #FFFFFF; --panel2: #FAFAFA; --border: #AAB7B8; --line: #EAEDED;
+  --text: #16191F; --muted: #545B64; --link: #0972D3; --hover: #F2F8FD; --btn: #545B64;
+}
+html.dark {
+  --bg: #0F1B2A; --panel: #16191F; --panel2: #1B232D; --border: #5F6B7A; --line: #2A3441;
+  --text: #EAEDED; --muted: #AAB7B8; --link: #539FE5; --hover: #1B2A3A; --btn: #D5DBDB;
+}
+
+@layer base {
+  html { font: 16px/1.4 'Amazon Ember', 'Helvetica Neue', Roboto, Arial, sans-serif; @apply text-aws-text bg-aws-gray; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body { @apply m-0 bg-aws-gray text-[15px]; }
+  :focus-visible { @apply outline outline-2 outline-offset-1 outline-aws-blue; }
+}
+
+@layer components {
+  .btn-primary, .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 h-8 px-5 text-sm font-bold rounded-sm border cursor-pointer whitespace-nowrap disabled:cursor-not-allowed;
+  }
+  .btn-secondary { @apply bg-aws-panel text-aws-btn border-aws-btn hover:enabled:bg-aws-hover disabled:text-aws-border disabled:border-aws-line; }
+  .btn-primary { @apply bg-aws-orange border-aws-orange text-[#16191F] hover:enabled:bg-aws-orangeHover disabled:opacity-50; }
+  .btn-icon { @apply !px-2; }
+
+  .input-field { @apply block w-full h-8 px-2.5 text-sm bg-aws-panel text-aws-text border border-aws-border rounded-sm placeholder:text-aws-muted; }
+  textarea.input-field { @apply h-auto py-1.5; }
+  .input-label { @apply block text-sm font-bold mb-1; }
+
+  .panel { @apply bg-aws-panel text-aws-text shadow-[0_1px_1px_0_rgba(0,28,36,.3),1px_1px_1px_0_rgba(0,28,36,.15),-1px_1px_1px_0_rgba(0,28,36,.15)]; }
+
+  .aws-table { @apply w-full border-collapse text-sm; }
+  .aws-table th { @apply px-4 py-2.5 text-left font-bold whitespace-nowrap bg-aws-panel border-b border-aws-line; }
+  .aws-table td { @apply px-4 py-2.5 border-b border-aws-line align-top; }
+  .aws-table tbody tr { @apply cursor-pointer hover:bg-aws-hover; }
+  .aws-table tbody tr.selected { @apply bg-aws-hover; }
+
+  .modal-backdrop { @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60; }
+  .modal-box { @apply w-full max-h-[92vh] overflow-auto bg-aws-panel text-aws-text rounded-sm shadow-[0_4px_20px_rgba(0,0,0,.4)]; }
+  .modal-header { @apply flex items-center justify-between px-5 py-4; }
+  .modal-body { @apply flex flex-col gap-4 px-5 pb-5; }
+  .modal-footer { @apply flex items-center justify-end gap-2 px-5 py-3 border-t border-aws-line bg-aws-panel2; }
+
+  .nav-link { @apply block py-1.5 pl-9 pr-4 text-aws-muted hover:text-aws-text; }
+  .nav-link.active { @apply text-aws-link font-bold; }
+  .page-btn { @apply min-w-[24px] h-6 px-1 text-sm text-aws-muted rounded-sm hover:enabled:text-aws-text disabled:opacity-40; }
+  .page-btn.active { @apply font-bold text-aws-text bg-aws-line; }
+
+  .info { @apply ml-1.5 text-xs font-bold text-aws-link; }
+  .spinner { @apply inline-block w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin; }
+  .spinner-dark { @apply border-aws-line border-t-aws-blue; }
+}
+
+/* Small console-polish details: retain the existing layout and AWS palette. */
+.nav-group-summary {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--text);
+  font-size: 14px;
+  letter-spacing: .01em;
+}
+.nav-group-summary:hover { background: var(--hover); }
+nav details > .nav-group-summary .nav-chevron { transform: rotate(0deg); }
+nav details[open] > .nav-group-summary .nav-chevron { transform: rotate(90deg); }
+.nav-link {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 20px;
+  text-decoration: none;
+}
+.nav-link.active { box-shadow: inset 3px 0 0 var(--link); }
+
+.panel { border-radius: 4px; }
+.aws-table th {
+  color: var(--text);
+  font-size: 14px;
+  letter-spacing: .01em;
+}
+.aws-table td { font-size: 14px; }
+.input-field { transition: border-color .12s ease, box-shadow .12s ease; }
+.input-field:focus {
+  outline: none;
+  border-color: var(--link);
+  box-shadow: 0 0 0 1px var(--link);
+}
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+
+/* Slightly tighter console rhythm and consistent AWS-style controls. */
+.nav-group-summary { user-select: none; }
+.nav-group-summary .nav-chevron { transform: rotate(0deg); }
+nav details[open] > .nav-group-summary .nav-chevron { transform: rotate(90deg); }
+.nav-link { padding-top: 6px; padding-bottom: 6px; }
+.btn-primary, .btn-secondary { border-radius: 4px; }
+.input-field { border-radius: 4px; }
+.panel { border-radius: 6px; }
+.aws-table th { background: var(--panel2); }
